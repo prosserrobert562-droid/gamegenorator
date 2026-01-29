@@ -31,12 +31,28 @@
             margin-top: 15px;
             font-size: 14px;
         }
+        .download-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            font-size: 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 15px;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .download-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+        }
     </style>
 </head>
 <body>
     <div class="game-container">
         <canvas id="gameCanvas" width="400" height="600"></canvas>
         <p class="instructions">Press SPACE or Click to flap | Press R to restart</p>
+        <button class="download-btn" onclick="downloadGame()">Download Game</button>
     </div>
 
     <script>
@@ -506,6 +522,20 @@
 
         // Start game loop
         requestAnimationFrame(gameLoop);
+
+        // Download game function
+        function downloadGame() {
+            const html = document.documentElement.outerHTML;
+            const blob = new Blob([html], { type: 'text/html' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'flappy-bird.html';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
     </script>
 </body>
 </html>
